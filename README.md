@@ -9,6 +9,17 @@ Skills for AI coding agents, in the `SKILL.md` format used by Claude Code, Codex
 
 ## Install
 
+### Claude Code (plugin, updates from GitHub)
+
+```
+/plugin marketplace add qch2012/agent-skills
+/plugin install agent-skills@agent-skills
+```
+
+The skill then appears as `agent-skills:socratic-tutor`. To get new versions automatically, open `/plugin`, go to **Marketplaces**, select `agent-skills`, and turn on auto-update. Otherwise run `/plugin marketplace update agent-skills`.
+
+### Any agent (copy the folder)
+
 Copy a skill's folder into your agent's skills directory. For Claude Code:
 
 ```sh

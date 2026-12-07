@@ -1,0 +1,7 @@
+{
+  "name": "agent-skills",
+  "description": "Skills for learning: socratic-tutor (Socratic tutoring to mastery with sources, notes, mistakes, and dated spaced reviews).",
+  "author": { "name": "qch2012" },
+  "repository": "https://github.com/qch2012/agent-skills",
+  "skills": ["./socratic-tutor"]
+}

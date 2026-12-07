@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "agent-skills",
+  "description": "Agent skills by qch2012",
+  "owner": { "name": "qch2012" },
+  "plugins": [
+    {
+      "name": "agent-skills",
+      "description": "Skills for learning: socratic-tutor (Socratic tutoring to mastery with sources, notes, mistakes, and dated spaced reviews).",
+      "source": "./",
+      "category": "learning",
+      "homepage": "https://github.com/qch2012/agent-skills"
+    }
+  ]
+}
