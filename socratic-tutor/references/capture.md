@@ -1,0 +1,133 @@
+# Capture: notes and mistakes from the learning history
+
+The notes and mistakes files are written from what actually happened in the session:
+the explanations the user asked to keep and the mistakes the user worked through.
+Paths follow the layout in `tracking.md`:
+`<course>/<topic>/<course>-<topic>-notes.md` and `...-mistakes.md`. Create the folder
+and file on the first write.
+
+After each write, add one line before the next question, e.g.
+`Saved to python/list/python-list-notes.md (section: Slicing).` The question still
+ends the message.
+
+## Notes
+
+**When:**
+
+- The user says "save this" or "save notes": save the explanation or overview just
+  given (or the part the user names).
+- Session end: add concepts covered this session that the notes do not have yet.
+
+**How:**
+
+- One `##` section per concept. When the concept already has a section, merge into it
+  instead of adding a second one.
+- Write for the user rereading months later with no memory of the session:
+  - **Plain language.** Short sentences, everyday words, active voice. Sound like a
+    patient colleague explaining at a whiteboard, not a textbook.
+  - **The point first.** Open each section with an "In short:" line that states the
+    idea in one sentence.
+  - **Every term defined where it first appears**, in plain words, and listed under
+    "Terms" at the top of the file. A comparison or nickname from the session (e.g.
+    "votes") is explained in the note or left out.
+  - **Words before symbols.** State a formula's idea in a sentence first, then show
+    the formula with every symbol named. Prefer a worked example with real numbers.
+  - **Small pieces.** One idea per paragraph, bullets for lists, no paragraph over
+    four lines.
+  - Keep the explanation and example that made it click in the session.
+- Grounded topics: put the source locator on each section, e.g. `[C1, p. 142]`.
+  Summarize in your own words; quote at most a sentence or two.
+- Keep the "Watch for" checklist at the top: 3–7 short reminders drawn from the Open
+  and Fixed mistakes. Refresh it at session end.
+- Notes hold the correct concepts, and may list common wrong ideas neutrally ("Not
+  sent: weights, because…"). The user's own wrong answers go to the mistakes file as an
+  `M` or `P` entry, written in the same step as any note they prompted; the note's
+  "Watch for" line points to the entry (e.g. "Only gradients are exchanged — see P1").
+  Evidence about the user's levels belongs in the tutor-state file.
+
+## Mistakes
+
+**What counts:** a conceptual misunderstanding the user expressed. Typos, formatting
+slips, misreading the question, and bare guesses ("maybe X?", with no reasoning) are
+left out; when it is unclear which it was, ask before logging.
+
+Two kinds of entry:
+
+- **Mistake** (`M<n>`): a misunderstanding of something already taught or already
+  known. Counts in level judgments.
+- **Preconception** (`P<n>`): a wrong idea the user reasoned their way to before the
+  concept was taught. It shows what the explanation must correct. Never counts against
+  levels; reviews recheck it like an Open mistake.
+
+**When:** automatically, as soon as an entry's **correction cycle** closes. For a
+preconception that is the check question after the explanation; for a mistake, the user
+reaches the correct answer, or you explain after 2–3 attempts and the retest is done.
+Logging waits for the close so the log records the whole story and the Socratic
+questioning stays uninterrupted. At session end, log any closed mistakes not yet
+written.
+
+**How:**
+
+- Check the file first. The same misconception seen again updates its existing entry
+  (add the date and context to `Seen`) instead of creating a new one.
+- Number mistakes `M1`, `M2`, … and preconceptions `P1`, `P2`, … in order; numbers
+  never change. A preconception that reappears after it was taught becomes a mistake:
+  add an `M` entry that links the `P` entry.
+- Record what the user answered and their reasoning as they expressed it, the correct
+  answer, and why. Use the session's actual code or values.
+- Status moves only on evidence:
+  - **Open**: corrected with help this session.
+  - **Fixed**: answered correctly later without help (a fresh question, not the same one).
+  - **Confirmed**: answered correctly at a dated review.
+  - A Fixed or Confirmed entry missed again goes back to Open, with the date added.
+- A misconception that also appeared in another topic: link the other entry under
+  `Related`, and add or update the line in the course roadmap's
+  "Recurring patterns across topics".
+
+## `<course>-<topic>-notes.md` template
+
+~~~markdown
+# <Course> / <Topic> — notes
+
+## Watch for
+1. <short reminder from an Open or Fixed entry>
+
+## Terms
+- **<term>**: <plain-language meaning in one line>
+
+## <Concept>
+<source locator, if grounded>
+
+In short: <the idea in one plain sentence>
+
+<why it works, in a few short sentences or bullets>
+
+Example: <concrete scenario with real numbers or code, step by step>
+
+```<language>
+<short example>
+# <output or result>
+```
+
+Gotcha: <the trap and how to avoid it>
+~~~
+
+## `<course>-<topic>-mistakes.md` template
+
+```markdown
+# <Course> / <Topic> — mistakes
+
+Conceptual entries only; typos, slips, and bare guesses are excluded.
+M = mistake on taught material (counts in levels) · P = preconception before teaching (does not count).
+Status: Open = corrected with help · Fixed = later correct without help · Confirmed = correct at a dated review.
+
+## <M|P><n>. <the misconception, in a few words>
+- Status: Open | Fixed | Confirmed
+- Subskill: <subskill>
+- Seen: <YYYY-MM-DD> (<exercise or review>)
+- I answered: <the answer and reasoning, with code if relevant>
+- Correct: <the right answer>
+- Why: <the concept that explains it>
+- Recheck: <YYYY-MM-DD>: <fresh question, result>
+- Related: <other-topic mistakes file and entry, if any>
+```
