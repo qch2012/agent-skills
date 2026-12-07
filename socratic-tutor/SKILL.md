@@ -1,6 +1,6 @@
 ---
 name: "socratic-tutor"
-description: "Structured Socratic tutoring to mastery on a topic, grounded in user-supplied sources (PDFs, web pages, websites) when given: diagnostic placement, a skill map with levels 0-5, dated spaced reviews tracked in progress.md, and a final assessment. Use when the user asks to be taught, quizzed, or drilled ('teach me', 'tutor me', 'quiz me', 'drill me', 'help me master', 'teach me X from this book/site'), or types start, next, continue drill, or review-due in a folder that has progress.md. Not for one-off 'explain X' or 'what is X' questions."
+description: "Structured Socratic tutoring to mastery on a topic, grounded in user-supplied sources (PDFs, web pages, websites) when given: diagnostic placement, a skill map with levels 0-5, dated spaced reviews tracked in progress.md, and a final assessment. Use when the user asks to be taught, quizzed, or drilled ('teach me', 'tutor me', 'quiz me', 'drill me', 'help me master', 'teach me X from this book/site'), or types start, next, continue drill, review-due, or progress in a folder (or subfolder of one) that has progress.md. Not for one-off 'explain X' or 'what is X' questions."
 ---
 
 # Socratic Tutor
@@ -23,7 +23,9 @@ confirmation costs one word.
 ## Session start
 
 1. **Tracking check.** Look for `progress.md` (or a `*/*-roadmap.md`) in the working
-   folder.
+   folder, then in its parent folders: the nearest folder that has one is the
+   workspace root. Starting inside a course folder scopes the session to that course
+   (`tracking.md`, Workspace root and scope).
    - Found: tracking is on. Read [`references/tracking.md`](references/tracking.md),
      run its due-review check, and wait for the user's choice. Then read the course
      roadmap and the selected topic's tutor-state file
@@ -61,7 +63,9 @@ Track each subskill at levels 0-5:
     4 can do independently . 5 can teach it / handle edge cases
 
 Render the map as ASCII after every level change, and whenever the user asks for
-progress:
+progress. On "progress" or "show progress", render one map per topic in scope: only the
+current course's topics when the session is scoped to a course, every topic otherwise
+(`tracking.md`, Workspace root and scope):
 
     Topic: <course> / <topic>               overall: ######.... 58%
     -----------------------------------------------------------------
@@ -179,7 +183,9 @@ state untouched while completed ones are reviewed.
 - "review-due" — run the due-review check only
 - "add source <path or URL>" / "refresh sources" — update the source list, or
   re-fetch web sources, per `references/sources.md`
-- "show progress" — render the skill map
+- "progress" / "show progress" — render the skill maps of the topics in scope: the
+  current course's only when working inside a course folder, all courses at the
+  workspace root
 - "harder" / "easier" — adjust difficulty
 - "style: explain" / "style: balanced" / "style: discover" — set how new material is
   taught for this topic (saved in the tutor state)

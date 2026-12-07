@@ -1,8 +1,8 @@
 # Tracking: layout, progress, and dated spaced reviews
 
-Tracking is on when the working folder has `progress.md`, or a `*/*-roadmap.md` from
-a setup that never reached its first save (then finish first-time setup: confirm the
-timezone and write `progress.md`). Every record is built from
+Tracking is on when the working folder or one of its parent folders has
+`progress.md`, or a `*/*-roadmap.md` from a setup that never reached its first save
+(then finish first-time setup: confirm the timezone and write `progress.md`). Every record is built from
 **evidence**: work the user actually did in a session. Reminders happen only inside
 tutoring sessions; nothing runs in the background.
 
@@ -36,6 +36,22 @@ everywhere.
 
 Each topic owns only its own files. Starting a topic adds its folder and a section in
 `progress.md`; other topics' maps, notes, mistakes, and resume points stay as they are.
+
+## Workspace root and scope
+
+The **workspace root** is the nearest folder, starting from the working folder and
+going up through its parents, that holds `progress.md`. All paths in these files are
+relative to it, so a session started in a subfolder reads and writes the same files.
+
+The working folder sets the session's **scope**:
+
+- **Workspace root:** every course.
+- **Inside a course folder** (`<root>/<course>/` or one of its topic folders): that
+  course only. "progress" shows only its topics' skill maps and its reviews; resuming
+  and "next" pick from its topics. Other courses' due reviews get one line at most
+  (e.g. "2 reviews due in other courses"), never their maps.
+
+The user can widen the scope at any time ("all courses", "progress for python").
 
 ## Writes: what needs approval
 
@@ -139,8 +155,9 @@ Run at session start and on `start`, `next`, `continue drill`, `review-due`.
 2. A review is **due** when its Status is Pending and its Due is a valid ISO date on or
    before today. Completed reviews are never due. Placeholder dates are ignored; ask
    about ambiguous records.
-3. List due reviews across all courses: overdue ones oldest first, then today's. Show
-   course/topic, review topic, and due date.
+3. List due reviews in scope: overdue ones oldest first, then today's. Show
+   course/topic, review topic, and due date. When scoped to one course, add one line
+   with the count of reviews due in other courses, if any.
 4. Offer at most 3 reviews per session, the oldest first; the rest stay Pending for
    a later session (say how many are waiting). Offer each as a 5–10 minute recall
    exercise, or a skip. Wait for the choice.
