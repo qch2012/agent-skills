@@ -1,6 +1,6 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "agent-skills",
+  "name": "qch2012-skills",
   "description": "Agent skills by qch2012",
   "owner": { "name": "qch2012" },
   "plugins": [
