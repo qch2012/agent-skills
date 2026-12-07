@@ -5,7 +5,7 @@
   "owner": { "name": "qch2012" },
   "plugins": [
     {
-      "name": "agent-skills",
+      "name": "qch2012-skills",
       "description": "Skills for learning: socratic-tutor (Socratic tutoring to mastery with sources, notes, mistakes, and dated spaced reviews).",
       "source": "./",
       "category": "learning",
