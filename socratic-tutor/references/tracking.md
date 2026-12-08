@@ -60,6 +60,7 @@ The user can widen the scope at any time ("all courses", "progress for python").
 | Notes | on "save this" / "save notes", and in the session-end summary | write directly; report the path in one line |
 | Mistakes | automatically when a mistake's correction cycle closes, and in the session-end summary | write directly; report in one line |
 | Roadmap | when the topic plan is created or changed by the tutor | propose, then write on approval |
+| Borrowed concepts list in the roadmap | when a borrowed concept is explained, drilled, or its home topic starts (`capture.md`) | write directly; report in one line |
 | Sources files | created at the sources check; source map updated after reading a user-added source | propose the new file; map updates write directly |
 | Checkpoint: "Resume here" and "Unreviewed evidence" in the tutor state | after each closed exercise or review | write directly; no report needed |
 | Levels and the rest of the tutor state, `progress.md` | at "save state", the session-end summary, after a review | propose, then write on approval |
@@ -136,8 +137,12 @@ When the user agrees to tracking in a folder without `progress.md`:
 
 `<course>/<course>-roadmap.md` is the course plan. The user may edit it: add, remove,
 or reorder topics. Read it at the start of every session in that course. Topic status
-lives in `progress.md`; the roadmap holds order and scope only. When a topic is
-completed, suggest the next roadmap topic that has not been started.
+lives in `progress.md`; the roadmap holds order, scope, recurring patterns, and the
+borrowed concepts list. When a topic is completed, suggest the next roadmap topic
+that has not been started.
+
+When a topic starts, its diagnostic first probes the borrowed concepts whose home it
+is, and their status moves to `Taught` (`capture.md`, Borrowed concepts).
 
 ## Today's date
 
@@ -288,6 +293,11 @@ Order = learning order. One topic per line: slug — name — scope. Changes are
 Maintained by the tutor from the mistakes files.
 
 - <pattern>: <course>-<topic>-mistakes.md M<n>, <course>-<topic>-mistakes.md M<n>
+
+## Borrowed concepts
+Concepts used in one topic but taught in another. Maintained by the tutor; probed first when the home topic starts.
+
+- <concept> — home: <slug> [(proposed)] — used in: <topic> (<YYYY-MM-DD>, <notes file> "<section>") — <Explained <date> | Drilled <date>: <result> | Taught>
 ```
 
 ## `<course>-<topic>-tutor-state.md` template

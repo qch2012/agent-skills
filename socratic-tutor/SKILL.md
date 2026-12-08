@@ -131,6 +131,10 @@ Choosing and switching:
   about X?") — they should be able to defend correct answers under pressure.
 - In Socratic mode, give short explanations (a few sentences) only to introduce
   genuinely new material the user could not derive, then return to questioning.
+- A question that leans on a concept outside the topic's roadmap scope, one the user
+  has not learned, makes it a **borrowed concept**: explain it briefly without
+  penalty, return to the question, and with tracking on record it
+  (`references/capture.md`, Borrowed concepts).
 - When grounded, read the relevant source section before teaching or grading it, cite
   it, and follow the grounding rules in `references/sources.md`.
 - With tracking on, capture the learning history as it happens, per
@@ -185,7 +189,10 @@ state untouched while completed ones are reviewed.
   re-fetch web sources, per `references/sources.md`
 - "progress" / "show progress" — render the skill maps of the topics in scope: the
   current course's only when working inside a course folder, all courses at the
-  workspace root
+  workspace root, each course followed by its count of open borrowed concepts
+- "borrowed" — list the open borrowed concepts in scope, each with its home topic
+- "drill <concept>" — a short recall drill on one borrowed concept, outside any
+  topic's levels; record the result on its roadmap entry
 - "harder" / "easier" — adjust difficulty
 - "style: explain" / "style: balanced" / "style: discover" — set how new material is
   taught for this topic (saved in the tutor state)

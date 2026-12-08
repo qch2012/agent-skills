@@ -84,6 +84,33 @@ written.
   `Related`, and add or update the line in the course roadmap's
   "Recurring patterns across topics".
 
+## Borrowed concepts
+
+A **borrowed concept** is one the lesson leans on that belongs outside the current
+topic's roadmap scope (e.g. tuple unpacking met while looping over a dictionary), and
+that the user shows they have not learned: they say so, miss it, or need it explained.
+A concept the user handles correctly stays unrecorded.
+
+**When:** as soon as its explanation is given, before returning to the question.
+
+**How:**
+
+- **Note:** save the explanation in the current topic's notes as a `###` subsection of
+  the section that used it, with the line `Borrowed: home topic <slug>` under its
+  heading. The note stays next to the code that needed it.
+- **Roadmap entry:** add or update its line in the course roadmap's "Borrowed
+  concepts" list (template in `tracking.md`). The home is the roadmap topic whose
+  scope covers it, or a new slug marked `(proposed)`. Met again in another topic: add
+  that topic to the same entry's `Used in`.
+- **Levels:** it counts in no level of the current topic. A wrong idea about it,
+  shown before the explanation, is a preconception (`P`) in the current topic's
+  mistakes file.
+- **Proposed homes:** once two entries share a proposed home, or the user asks,
+  propose adding that topic to the roadmap (roadmap changes need approval).
+- **Status:** `Explained <date>` → `Drilled <date>: <result>` after a "drill" →
+  `Taught` when the home topic starts. Then the note moves to the home topic's notes
+  and the original subsection keeps one line linking to it.
+
 ## `<course>-<topic>-notes.md` template
 
 ~~~markdown
