@@ -205,8 +205,10 @@ state untouched while completed ones are reviewed.
   `options: tracking on` to enable file tracking and
   `options: confirm saves on` or `options: confirm saves off` to change save
   confirmation. Confirmation defaults to off. See `references/tracking.md`.
-- "tidy notes" — rewrite the topic's notes file to the writing rules in
-  `references/capture.md`, keeping every fact and example; show a summary of changes
+- "tidy notes" [topic] — rewrite the topic's notes to the writing rules and into
+  learning order, each idea built on the ones before it, moving facts up to where
+  they are first needed; keeps every fact and example, and shows the new outline for
+  approval when sections move. See "Tidying notes" in `references/capture.md`
 - "save state" / "save session" — with tracking on, run the session end in
   `references/tracking.md`. Without tracking, emit a
   compact block (topic, skill map with levels, notes on misconceptions and what has

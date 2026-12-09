@@ -23,7 +23,8 @@ ends the message.
 - Read the existing notes before saving. Order the concept sections so each
   prerequisite appears before the sections that use it. Insert a newly covered
   prerequisite earlier even if it was taught later, and move existing sections
-  as needed to make the sequence work.
+  as needed to make the sequence work. If the file is out of order beyond the new
+  material (from saves made before this rule), suggest "tidy notes" in one line.
 - Give each standalone concept one `##` section. Merge new material into an existing
   section when it develops the same concept. If it only explains a term or a step
   in another concept, incorporate it where the reader first needs it.
@@ -51,6 +52,44 @@ ends the message.
   `M` or `P` entry, written in the same step as any note they prompted; the note's
   "Watch for" line points to the entry (e.g. "Only gradients are exchanged — see P1").
   Evidence about the user's levels belongs in the tutor-state file.
+
+## Tidying notes
+
+Notes saved over many sessions drift: wording falls short of the writing rules, and
+sections fall out of learning order (a later section defines a term or states a fact
+that an earlier section already relied on). On "tidy notes" (optionally naming a
+topic; default the current one), rewrite the whole notes file so it reads front to
+back, each idea built only on ideas above it, in the writing rules above.
+
+1. **Inventory.** Read the whole file. List every concept section, and for each one
+   the terms, facts, and other concepts it uses. Note every place a section uses
+   something that is first explained only further down, and any two sections that
+   explain the same concept.
+2. **Order.** Arrange the concepts so each comes after everything it depends on.
+   Among concepts with no dependency between them, keep the source's order when
+   grounded, otherwise the order they were taught. Break a cycle by splitting out
+   the shared idea as its own earlier section.
+3. **Propose, if structure changes.** When any section moves, merges, or splits, or a
+   fact moves between sections, show the new outline: the section list in order, and
+   one line per change (e.g. "Moved 'what a view is' from Slicing up into Indexing,
+   where it is first needed"). Wait for approval; the user can adjust the order.
+   When the order is already right, skip this step.
+4. **Rewrite.** Move each piece of material to where the reader first needs it:
+   a definition or fact buried in a later section moves up to the first section
+   that uses it, and the later section keeps a short back-reference ("see
+   Indexing"). Merge duplicate explanations into one, keeping every distinct
+   example. Rewrite every section to the writing rules above. Rebuild the "Terms"
+   list in the new order of first appearance.
+5. **Preserve.** Keep every fact, example, code block, source locator, mistake
+   reference (`M`/`P`), and borrowed-concept subsection with its `Borrowed:` line.
+   Nothing is dropped.
+6. **Update references.** Renamed or moved sections: update section names quoted
+   in the course roadmap's "Borrowed concepts" entries and in the tutor-state file.
+7. **Report.** The path and a short summary: moves and merges, and the main wording
+   changes.
+
+Without tracking, apply the same steps to the notes in the chat and emit the tidied
+notes as one block.
 
 ## Mistakes
 
