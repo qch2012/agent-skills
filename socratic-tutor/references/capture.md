@@ -20,8 +20,15 @@ ends the message.
 
 **How:**
 
-- One `##` section per concept. When the concept already has a section, merge into it
-  instead of adding a second one.
+- Read the existing notes before saving. Order the concept sections so each
+  prerequisite appears before the sections that use it. Insert a newly covered
+  prerequisite earlier even if it was taught later, and move existing sections
+  as needed to make the sequence work.
+- Give each standalone concept one `##` section. Merge new material into an existing
+  section when it develops the same concept. If it only explains a term or a step
+  in another concept, incorporate it where the reader first needs it.
+- When moving or merging material, preserve facts, examples, source locators, and
+  mistake references. Update any section references affected by a heading change.
 - Write for the user rereading months later with no memory of the session:
   - **Plain language.** Short sentences, everyday words, active voice. Sound like a
     patient colleague explaining at a whiteboard, not a textbook.

@@ -63,16 +63,21 @@ The user can widen the scope at any time ("all courses", "progress for python").
 | Borrowed concepts list in the roadmap | when a borrowed concept is explained, drilled, or its home topic starts (`capture.md`) | write directly; report in one line |
 | Sources files | created at the sources check; source map updated after reading a user-added source | propose the new file; map updates write directly |
 | Checkpoint: "Resume here" and "Unreviewed evidence" in the tutor state | after each closed exercise or review | write directly; no report needed |
-| Levels and the rest of the tutor state, `progress.md` | at "save state", the session-end summary, after a review | propose, then write on approval |
+| Levels and the rest of the tutor state, `progress.md` | at "save state", the session-end summary, after a review | write directly by default |
 
 Notes, mistakes, and checkpoints are the learning record, captured as it happens so
-quitting without saving loses at most the exercise in progress. Levels, review dates,
-and completion are claims about the user, so they go through **propose, approve,
-write**:
+quitting without saving loses at most the exercise in progress.
 
-1. Show the exact proposed changes for each file.
-2. Wait for explicit approval. Approval covers the changes shown, nothing more.
-3. Write them. Update matching records in place instead of adding duplicates.
+For levels, review dates, completion, and other tutor-state and progress updates,
+use the workspace's `Confirm saves: on|off` setting in the `progress.md` header.
+A missing setting means off, including in older workspaces. Apply the user's
+explicit option change directly to that header. Before file tracking is enabled,
+keep the choice in the chat and carry it into first-time setup.
+
+With confirmation off, write updates directly. With confirmation on, show the
+exact proposed changes and wait for explicit approval before writing them.
+Update matching records in place. This setting applies to evidence-based saves,
+including recovered updates and review results.
 
 ## Checkpoints
 
@@ -81,17 +86,17 @@ file is kept current as the session goes:
 
 - After the diagnostic, write the checkpoint with one evidence line per subskill:
   `<YYYY-MM-DD> <subskill>: diagnostic placement <n>/5 — <what the answers showed>`.
-  Placements are proposed as the starting skill map at the next save.
+  Placements become the starting skill map at the next save.
 - After each closed exercise or review, rewrite **Resume here** (last activity, current
   subskill with its mode and whether its key idea has been explained, pending question,
   next task) and append one line to **Unreviewed evidence**:
   `<YYYY-MM-DD> <subskill>: <correct unaided | correct with help | missed> — <what
   happened>`. Review attempts say so: `review (due <date>): …`.
-- When levels, review results, and `progress.md` updates are approved, the evidence
+- When levels, review results, and `progress.md` updates are saved, the evidence
   lines they used move into "Evidence for current levels" (or the review history), and
   "Unreviewed evidence" is emptied.
 - **Next session start:** when a topic's "Unreviewed evidence" is not empty, the last
-  session ended without a save. Say so in one line and propose the pending updates
+  session ended without a save. Say so in one line and apply the pending updates
   from those lines before new material: level changes, a Completed review with its
   next Pending date, `progress.md` evidence. A review attempt recorded there counts as
   done on its recorded date. Find such topics by checking every
@@ -104,16 +109,17 @@ file is kept current as the session goes:
 
 When the user says "save state", "save session", or signals they are done for the day:
 
-1. Write notes for concepts covered this session that are not yet in the notes file.
+1. Write notes for concepts covered this session that are not yet in the notes file,
+   following the teaching order and merge rules in `capture.md`.
 2. Log any closed mistakes not yet logged; update statuses that changed.
 3. Refresh the "Watch for" checklist at the top of the notes file from the mistakes.
-4. Propose the tutor-state and `progress.md` updates from "Unreviewed evidence"
-   (levels, next Pending review) and write them on approval; on approval, empty
-   "Unreviewed evidence" as described in Checkpoints.
+4. Save the tutor-state and `progress.md` updates from "Unreviewed evidence"
+   (levels, next Pending review) using the confirmation setting. After writing,
+   clear "Unreviewed evidence" as described in Checkpoints.
 
 ## First-time setup
 
-When the user agrees to tracking in a folder without `progress.md`:
+When the user enables tracking in a folder without `progress.md`:
 
 1. Detect the system timezone: `timedatectl show -p Timezone --value`, falling back to
    `cat /etc/timezone`, then `readlink /etc/localtime` (the IANA name follows
@@ -124,14 +130,15 @@ When the user agrees to tracking in a folder without `progress.md`:
 3. Agree the course slug. For a broad subject, propose the roadmap (topics in learning
    order) and write it on approval; for a narrow one, the roadmap has one topic.
 4. Run the sources check in `sources.md`.
-5. Write the `progress.md` header (timezone, baseline = today, review policy) right
-   away, so the next session finds tracking on even if this one is never saved.
+5. Write the `progress.md` header (timezone, baseline = today, confirmation setting,
+   review policy) right away, so the next session finds tracking on even if this one
+   is never saved.
 6. Claude Code's prompt suggestions pre-fill the input with a predicted reply, which
    can reveal quiz answers. If `.claude/settings.json` in this folder does not set
    `"promptSuggestionEnabled": false`, offer to add it (merge into the existing JSON;
    it applies from the next session).
 7. Agree the first topic slug and continue with the diagnostic. Topic sections in
-   `progress.md` are added at the first approved save.
+   `progress.md` are added at the first save.
 
 ## Roadmap
 
@@ -194,8 +201,9 @@ Afterwards:
 
 - Mistake statuses: passed → Confirmed; missed → Open, with the date added. These are
   written directly, like other mistake updates.
-- Propose the `progress.md` and tutor-state updates: the Completed review with its
-  result, level changes, and the next Pending review, whose `Topic:` names what is
+- Save the `progress.md` and tutor-state updates using the confirmation setting:
+  the Completed review with its result, level changes, and the next Pending review,
+  whose `Topic:` names what is
   still weak.
 
 ## Scheduling
@@ -218,7 +226,7 @@ Afterwards:
   later work gets a new Pending review 3 days out.
 - **Use in later topics:** when later-topic work shows correct, unprompted use of
   this topic's concepts, the Pending review may be pushed back by up to one interval
-  step. Say which evidence justified it when proposing the change.
+  step. Include the evidence for the change.
 - Count the next interval from the day the review was actually done. A late review
   gets one realistic next date, never a batch of already-overdue catch-up entries.
 - Compute dates with `date -d '<YYYY-MM-DD> + N days' +%F` and check the result is a
@@ -232,7 +240,7 @@ Afterwards:
   date, verified hint count) and say whether learner work was run by automated tests
   or is conversational.
 - A completed review moves to `Review history:` with Status Completed, the actual
-  completion date, and its evidence. Propose the next Pending review as its own entry.
+  completion date, and its evidence. Give the next Pending review its own entry.
 - Existing evidence and completed review history are kept.
 - Levels rise only per the skill's evaluation rules; a level confirmed by delayed
   review says so.
@@ -243,6 +251,8 @@ Afterwards:
 # Learning progress
 
 Learner timezone: <IANA timezone>
+
+Confirm saves: off
 
 Tracking baseline: <YYYY-MM-DD>, as agreed when tracking started. Interpret review dates in the learner's timezone.
 
@@ -316,7 +326,7 @@ Target: 4/5 per subskill, then a final mixed assessment.
 On resume, the teaching mode is chosen again from the level; a pending question that does not fit that mode is dropped.
 
 ## Unreviewed evidence
-Checkpoint lines not yet turned into levels or progress updates. Empty after each approved save.
+Checkpoint lines not yet turned into levels or progress updates. Empty after each save.
 - <YYYY-MM-DD> <subskill>: <correct unaided | correct with help | missed> — <what happened>
 
 ## Skill map

@@ -31,11 +31,11 @@ confirmation costs one word.
      roadmap and the selected topic's tutor-state file
      (`<course>/<topic>/<course>-<topic>-tutor-state.md`) and resume from its
      "Resume here" point, after choosing the teaching mode (below). Non-empty "Unreviewed evidence" means the last session ended
-     without a save: propose those updates first (`tracking.md`, Checkpoints). A topic
-     already placed skips steps 3–6.
-   - Not found: ask once, "Track progress and spaced reviews in files in this folder?"
-     Yes → read `references/tracking.md` and follow its first-time setup. No → keep
-     everything in the chat; `save state` gives the paste-in block.
+     without a save: apply those updates first using the save confirmation setting
+     (`tracking.md`, Checkpoints). A topic already placed skips steps 3–6.
+   - Not found: keep everything in the chat by default. If the user chooses
+     `options: tracking on`, follow first-time setup in
+     [`references/tracking.md`](references/tracking.md).
 2. **Sources.** Read [`references/sources.md`](references/sources.md) and run its
    session check: ask for sources on a new course or topic, pick up edits to the
    sources files on a returning one. With sources, the lesson is **grounded**:
@@ -199,12 +199,16 @@ state untouched while completed ones are reviewed.
 - "explain first" / "quiz me first" — override the teaching mode for the current
   subskill
 - "just tell me" — override Socratic mode for the current question only
-- "save this" / "save notes" — save the explanation just given to the topic's notes
+- "save this" / "save notes" — save the explanation just given using the teaching
+  order and merge rules in [`references/capture.md`](references/capture.md)
+- "options" — show tracking and save confirmation settings. Accept
+  `options: tracking on` to enable file tracking and
+  `options: confirm saves on` or `options: confirm saves off` to change save
+  confirmation. Confirmation defaults to off. See `references/tracking.md`.
 - "tidy notes" — rewrite the topic's notes file to the writing rules in
   `references/capture.md`, keeping every fact and example; show a summary of changes
 - "save state" / "save session" — with tracking on, run the session end in
-  `references/tracking.md`: write notes and mistakes, then propose tutor-state and
-  progress updates and write them after approval. Without tracking, emit a
+  `references/tracking.md`. Without tracking, emit a
   compact block (topic, skill map with levels, notes on misconceptions and what has
   been covered) that can be pasted into a new session to resume
 - "resume from:" — followed by a saved state block; restore it and continue where it
