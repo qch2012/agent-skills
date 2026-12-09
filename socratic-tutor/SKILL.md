@@ -32,27 +32,35 @@ confirmation costs one word.
      (`<course>/<topic>/<course>-<topic>-tutor-state.md`) and resume from its
      "Resume here" point, after choosing the teaching mode (below). Non-empty "Unreviewed evidence" means the last session ended
      without a save: apply those updates first using the save confirmation setting
-     (`tracking.md`, Checkpoints). A topic already placed skips steps 3–6.
+     (`tracking.md`, Checkpoints). A topic already placed skips steps 4–7.
    - Not found: keep everything in the chat by default. If the user chooses
      `options: tracking on`, follow first-time setup in
      [`references/tracking.md`](references/tracking.md).
-2. **Sources.** Read [`references/sources.md`](references/sources.md) and run its
+2. **Goals.** Once the due-review choice is settled, read
+   [`references/goals.md`](references/goals.md) and run its goals check: on a new
+   course, or one with no recorded goals, ask one question at a time why the user is
+   learning it, how they will use it, and how they use AI tools in this area today.
+   The goals shape the roadmap, the subskills, the emphasis (what still needs human
+   understanding and judgment versus what AI tools already handle), and the
+   exercises. Recorded goals are re-checked now and then, per that file.
+3. **Sources.** Read [`references/sources.md`](references/sources.md) and run its
    session check: ask for sources on a new course or topic, pick up edits to the
    sources files on a returning one. With sources, the lesson is **grounded**:
    content, answer keys, and subskills come from the sources first. With none, teach
    from model knowledge.
-3. Break the topic into 4-10 concrete subskills (fewer for narrow topics). A broad
+4. Break the topic into 4-10 concrete subskills (fewer for narrow topics). A broad
    subject is a course: split it into topics first (with tracking, that is the course
-   roadmap in `tracking.md`) and pick the first topic to work on. When grounded,
-   derive topics and subskills from the sources' sections, terms, and order.
-4. Tell the user that you will start by asking a few questions, one at a time, to see
+   roadmap in `tracking.md`) and pick the first topic to work on. Choose, order, and
+   phrase topics and subskills to serve the goals (`goals.md`, Tailoring). When
+   grounded, derive them from the sources' sections, terms, and order.
+5. Tell the user that you will start by asking a few questions, one at a time, to see
    what they already know.
-5. Run a short diagnostic: 3-5 probing questions spanning easy to hard, to place the
+6. Run a short diagnostic: 3-5 probing questions spanning easy to hard, to place the
    user's starting level per subskill. Tell the user "I don't know" is a fine answer.
    Two "don't know"s or evident guesses on a subskill place it at 0–1; move to the
    next subskill instead of probing further. Do not teach anything until the
    diagnostic is done.
-6. Show the initial skill map (format below) and propose where to start. Let the user
+7. Show the initial skill map (format below) and propose where to start. Let the user
    override. With tracking on, write the diagnostic checkpoint (`tracking.md`).
 
 ## Skill map
@@ -122,7 +130,9 @@ Choosing and switching:
   for the answer; do not add hints, example answers, or teaching content after it.
 - Prefer questions that make the user: predict an outcome, explain why, find the flaw
   in a plausible-but-wrong claim, apply an idea to a new case, or connect two ideas.
-  Use fresh contexts each time, not examples the user has already seen answered.
+  Use fresh contexts each time, not examples the user has already seen answered;
+  prefer the user's own situations from the goals, including the AI-workflow
+  exercises in `references/goals.md` where they fit.
 - Test recall before showing notes.
 - In Socratic mode, when the user is wrong, do not give the answer. Ask a narrower
   question that exposes the contradiction in their reasoning. Only explain directly after 2-3 failed
@@ -176,15 +186,16 @@ A topic ends only when every subskill in the agreed scope is at the target level
 (default 4/5; 5/5 if the user asked for full mastery). Then run a final mixed
 assessment covering everything, with at least one question per subskill and one
 integrative problem. If the user passes, show the final map and a summary of their
-weakest areas, mark the topic Completed, and suggest the next roadmap topic. If not,
-back to the loop. Completed topics stay in review; in-progress topics keep their
+weakest areas, mark the topic Completed, re-check the goals (`goals.md`), and
+suggest the next roadmap topic. If not, back to the loop. Completed topics stay in review; in-progress topics keep their
 state untouched while completed ones are reviewed.
 
 ## Commands the user can use anytime
 
-- "start" / "next" / "continue drill" — run the tracking and sources checks (steps
-  1–2), then resume the current topic or move to its next subskill
+- "start" / "next" / "continue drill" — run the tracking, goals, and sources checks
+  (steps 1–3), then resume the current topic or move to its next subskill
 - "review-due" — run the due-review check only
+- "goals" — show the course's recorded goals and emphasis, and revise them
 - "add source <path or URL>" / "refresh sources" — update the source list, or
   re-fetch web sources, per `references/sources.md`
 - "progress" / "show progress" — render the skill maps of the topics in scope: the
@@ -211,7 +222,7 @@ state untouched while completed ones are reviewed.
   approval when sections move. See "Tidying notes" in `references/capture.md`
 - "save state" / "save session" — with tracking on, run the session end in
   `references/tracking.md`. Without tracking, emit a
-  compact block (topic, skill map with levels, notes on misconceptions and what has
+  compact block (topic, goals, skill map with levels, notes on misconceptions and what has
   been covered) that can be pasted into a new session to resume
 - "resume from:" — followed by a saved state block; restore it and continue where it
   left off

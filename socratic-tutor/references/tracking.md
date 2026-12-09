@@ -60,6 +60,7 @@ The user can widen the scope at any time ("all courses", "progress for python").
 | Notes | on "save this" / "save notes", and in the session-end summary | write directly; report the path in one line |
 | Mistakes | automatically when a mistake's correction cycle closes, and in the session-end summary | write directly; report in one line |
 | Roadmap | when the topic plan is created or changed by the tutor | propose, then write on approval |
+| Goals section of the roadmap | after the goals interview, a re-check, or a goal the user states (`goals.md`) | write directly; report in one line |
 | Borrowed concepts list in the roadmap | when a borrowed concept is explained, drilled, or its home topic starts (`capture.md`) | write directly; report in one line |
 | Sources files | created at the sources check; source map updated after reading a user-added source | propose the new file; map updates write directly |
 | Checkpoint: "Resume here" and "Unreviewed evidence" in the tutor state | after each closed exercise or review | write directly; no report needed |
@@ -127,7 +128,8 @@ When the user enables tracking in a folder without `progress.md`:
    confirm or correct it. Record the IANA name (e.g. `America/New_York`), never an
    abbreviation such as MDT, which is ambiguous and changes with daylight saving.
 2. Get today's date in that timezone: `TZ=<tz> date +%F`.
-3. Agree the course slug. For a broad subject, propose the roadmap (topics in learning
+3. Agree the course slug and run the goals interview (`goals.md`). For a broad
+   subject, propose the roadmap, shaped by the goals (topics in learning
    order) and write it on approval; for a narrow one, the roadmap has one topic.
 4. Run the sources check in `sources.md`.
 5. Write the `progress.md` header (timezone, baseline = today, confirmation setting,
@@ -144,8 +146,9 @@ When the user enables tracking in a folder without `progress.md`:
 
 `<course>/<course>-roadmap.md` is the course plan. The user may edit it: add, remove,
 or reorder topics. Read it at the start of every session in that course. Topic status
-lives in `progress.md`; the roadmap holds order, scope, recurring patterns, and the
-borrowed concepts list. When a topic is completed, suggest the next roadmap topic
+lives in `progress.md`; the roadmap holds the goals, order, scope, recurring
+patterns, and the borrowed concepts list. A roadmap with no `## Goals` section, or
+one with placeholder answers, has no recorded goals (`goals.md`). When a topic is completed, suggest the next roadmap topic
 that has not been started.
 
 When a topic starts, its diagnostic first probes the borrowed concepts whose home it
@@ -292,6 +295,15 @@ Review:
 
 ```markdown
 # <Course> — roadmap
+
+## Goals
+Recorded <YYYY-MM-DD> · Last checked <YYYY-MM-DD>. The user's own words; edit freely.
+
+- Why: <why the user is learning this, and why now>
+- Use: <where and how they will use it; a typical task>
+- AI tools today: <which tools, for what, how output is checked | none>
+- Understand deeply: <parts that need the user's own understanding and judgment>
+- Direct and check: <parts AI tools handle well; learn enough to specify, read, and verify>
 
 ## Topics (edit this list)
 Order = learning order. One topic per line: slug — name — scope. Changes are picked up next session.
